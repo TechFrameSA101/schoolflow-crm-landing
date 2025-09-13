@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SchoolFlow CRM – Built for Brains</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+      color: #fff;
+      z-index: 0;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top:0; left:0; right:0; bottom:0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.05), transparent 70%);
+      z-index: -1;
+      animation: pulse 20s linear infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1) translate(0,0);}
+      50% { transform: scale(1.03) translate(10px,10px);}
+      100% { transform: scale(1) translate(0,0);}
+    }
+
+    .particle {
+      position: absolute;
+      width: 10px; height: 10px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      animation: float 15s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) translateX(0);}
+      100% { transform: translateY(-100vh) translateX(50px);}
+    }
+
+    .btn-gradient {
+      background: linear-gradient(135deg, #4f46e5, #3b82f6);
+      color: #fff;
+      border: none;
+      transition: all 0.4s;
+    }
+    .btn-gradient:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+      background-position: right center;
+    }
+
+    /* Cards fade-in */
+    .feature-card, .founder-card, .roadmap-card {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    .feature-card.visible, .founder-card.visible, .roadmap-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .feature-card i {
+      transition: transform 0.3s;
+    }
+    .feature-card:hover i {
+      transform: scale(1.3) rotate(10deg);
+    }
+
+    /* Notify success */
+    .notify-success {
+      display: none;
+      margin-top:1rem;
+      color:#d1fae5;
+      font-weight:bold;
+      animation: fadeIn 1s forwards;
+    }
+    @keyframes fadeIn {
+      0% {opacity:0; transform:translateY(-10px);}
+      100% {opacity:1; transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar py-2 text-white text-center bg-dark small">
+    <span><i class="fab fa-youtube"></i> <a href="https://www.youtube.com/@TechFrameSA" class="text-info" target="_blank">TechFrameSA</a></span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#"><img src="Logo2.png" alt="SchoolFlow Logo" class="img-fluid" style="max-height: 100px; width:150px;"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#team">Founders</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">My Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">Vision</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section text-center py-5">
+    <div class="hero-bg"></div>
+    <div class="particle" style="left:10%; animation-duration:12s;"></div>
+    <div class="particle" style="left:50%; width:15px;height:15px; animation-duration:18s;"></div>
+    <div class="particle" style="left:80%; animation-duration:14s;"></div>
+
+    <div class="container" style="position:relative; z-index:1;">
+      <img src="LogoLight.png" alt="SchoolFlow CRM Logo" style="width:200px;" class="mb-3">
+      <h1 class="display-4 fw-bold">SCHOOLFLOW CRM</h1>
+      <p class="slogan-text">BUILT FOR BRAINS. SCALED FOR SCHOOLS.</p>
+      <p class="lead">Built by Thando ‘TechFrame’ Sikhakhane & Nthabiseng Swakala — coming :</p>
+      <h2 id="countdown" class="countdown-box my-3"></h2>
+      <a href="#notify" class="btn btn-gradient">Notify Me</a>
+    </div>
+  </header>
+
+  <!-- Optional Banner -->
+  <section class="bg-light py-3 text-center small text-muted">
+    <div class="container"><em>No spreadsheets. No mess. Just flow.</em></div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Key Features</h2>
+      <div class="row text-center g-4">
+        <div class="col-md-3"><div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"><i class="fas fa-user-graduate fa-2x text-primary mb-3"></i><h5>Student Records</h5><p>Live, connected student data accessible by role.</p></div></div>
+        <div class="col-md-3"><div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"><i class="fas fa-chalkboard-teacher fa-2x text-primary mb-3"></i><h5>Teacher Dashboard</h5><p>Centralized tools, class insights, and smart workflows.</p></div></div>
+        <div class="col-md-3"><div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"><i class="fas fa-building fa-2x text-primary mb-3"></i><h5>Admin Tools</h5><p>Manage workflows, reports, and system-wide controls.</p></div></div>
+        <div class="col-md-3"><div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"><i class="fas fa-bell fa-2x text-primary mb-3"></i><h5>Smart Notifications</h5><p>Intelligent alerts for staff, students, and parents.</p></div></div>
+        <div class="col-md-3"><div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"><i class="fas fa-users fa-2x text-primary mb-3"></i><h5>Parent Access Portal</h5><p>Secure, real-time insight into student performance.</p></div></div>
+        <div class="col-md-3"><div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"><i class="fas fa-chart-line fa-2x text-primary mb-3"></i><h5>Insights & Reporting</h5><p>Actionable, automated summaries — no spreadsheets needed.</p></div></div>
+        <div class="col-md-3"><div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"><i class="fas fa-columns fa-2x text-primary mb-3"></i><h5>Modular Dashboards</h5><p>Personalized dashboards by user role and function.</p></div></div>
+        <div class="col-md-3"><div class="p-4 border rounded shadow-sm bg-white h-100 feature-card"><i class="fas fa-rocket fa-2x text-primary mb-3"></i><h5>Flow Automation Engine</h5><p>Triggers and smart rules that quietly replace repetitive admin tasks and disconnected sheets.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founders Section -->
+  <section id="team" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-4">Founders</h2>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-6">
+          <div class="p-4 border rounded bg-white h-100 founder-card">
+            <h5>Thando “TechFrame” Sikhakhane</h5>
+            <p class="text-muted mb-1"><strong>Founder & Lead Architect</strong></p>
+            <p>Initiated and leads the development of SchoolFlow CRM. Responsible for core system architecture, backend automation, and technical strategy. Thando brings deep experience in scalable systems and a long-term vision for transforming how schools manage operations.</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="p-4 border rounded bg-white h-100 founder-card">
+            <h5>Nthabiseng Lebo Swakala</h5>
+            <p class="text-muted mb-1"><strong>Co-Founder & Strategy Lead</strong></p>
+            <p>Drives strategic planning, institutional engagement, and operational rollout. With a focus on real-world implementation, Nthabiseng ensures SchoolFlow aligns with the needs of both administrators and educators across diverse school environments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Roadmap Section -->
+  <section id="projects" class="py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Product Roadmap</h2>
+      <p class="text-center text-muted mb-5">What we’re building to reshape modern education management.</p>
+      <div class="row justify-content-center g-4">
+        <div class="col-md-4">
+          <div class="p-4 border rounded shadow-sm bg-white h-100 roadmap-card">
+            <h5>SchoolFlow CRM</h5>
+            <p>A fully web-based CRM for schools — designed to streamline admissions, automate class placement, and centralize school data operations.</p>
+            <span class="badge bg-secondary">In Development</span>
+            <p class="small text-muted mt-2">Alpha Demo: Q4 2025</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 border rounded shadow-sm bg-white h-100 roadmap-card">
+            <h5>Scholar Pipeline Engine</h5>
+            <p>Automates the entire registration pipeline from inquiry to enrolment — using workflow triggers and real-time logic.</p>
+            <span class="badge bg-secondary">Building Logic Layer</span>
+            <p class="small text-muted mt-2">Beta Launch: Q1 2026</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 border rounded shadow-sm bg-white h-100 roadmap-card">
+            <h5>Multi-Year Class Planner</h5>
+            <p>Dynamic seat planning and promotion logic across academic years, eliminating manual spreadsheet headaches.</p>
+            <span class="badge bg-secondary">UX Design Phase</span>
+            <p class="small text-muted mt-2">Expected: Mid 2026</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision Section -->
+  <section id="about" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center mb-4">Our Vision</h2>
+      <p class="text-center text-muted">SchoolFlow CRM redefines how modern schools operate.
+It streamlines admissions, academics, and administrative workflows through a centralized, cloud-native platform — eliminating fragmentation and manual overhead.
+<br><br>
+Developed with a global standard in mind, SchoolFlow empowers institutions to deliver consistent excellence, from emerging markets to elite academic networks.
+<br><br>
+One platform. Infinite potential.</p>
+    </div>
+  </section>
+
+  <!-- Notify Section -->
+  <section id="notify" class="py-5 text-white text-center" style="background: linear-gradient(135deg, #1e1e2f, #2b2b45);">
+    <div class="container">
+      <h2>Be the First to Know</h2>
+      <p>Get notified the moment the demo drops.</p>
+      <form id="notifyForm" class="row justify-content-center g-3 mt-3">
+        <div class="col-md-4"><input type="email" class="form-control" placeholder="Your email" required></div>
+        <div class="col-md-2"><button type="submit" class="btn btn-light w-100">Notify Me</button></div>
+      </form>
+      <div id="notifySuccess" class="notify-success">Thanks! You will be notified when the demo drops.</div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-5 bg-white">
+    <div class="container">
+      <h2 class="text-center mb-4">Contact Us</h2>
+      <p class="text-center text-muted mb-4">Let’s collaborate, or just say hi.</p>
+      <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+          <p><i class="fas fa-envelope text-primary me-2"></i> schoolflow@gmail.com</p>
+          <p><i class="fab fa-whatsapp text-success me-2"></i> +27 61 811 2721</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3">
+    <small>&copy; 2025 SchoolFlow CRM — Designed by TechFrame & Sakwala. All Rights Reserved.</small>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/countdown.js"></script>
+  <script>
+    // Notify form success
+    document.getElementById('notifyForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('notifySuccess').style.display='block';
+      this.reset();
+    });
+
+    // Scroll reveal for feature/founder/roadmap cards
+    const revealOnScroll = () => {
+      document.querySelectorAll('.feature-card, .founder-card, .roadmap-card').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>

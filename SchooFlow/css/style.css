@@ -1,0 +1,44 @@
+:root {
+  --primary: #2e3c66;
+  --gradient-start: #3dd9eb;
+  --gradient-end: #c266e3;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f9f9fb;
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  color: #fff;
+  border: none;
+}
+
+.btn-gradient:hover {
+  opacity: 0.9;
+}
+
+.countdown-box {
+  background-color: rgba(255,255,255,0.1);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  display: inline-block;
+}
+
+.slogan-text {
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 1rem;
+}
